@@ -147,7 +147,8 @@ m3 = meshing_ats.Mesh3D.extruded_Mesh2D(
 
 # Uncomment to save the mesh file
 
-m3.write_exodus("column_imnavait_grace_v2.exo")
-print("Exodus mesh written to: column_imnavait_grace_v2.exo")
+output_file = "../data/mesh_column_imnavait.exo"
+m3.write_exodus(output_file)
+print(f"Exodus mesh written to: {output_file}")
 print(f"\nTotal number of vertical cells: {cell_widths.shape[0]}")
 print("Vertical grid saved to: cell_widths_v2.npy")

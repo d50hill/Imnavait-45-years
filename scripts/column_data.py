@@ -2,10 +2,10 @@
 
 """Loads, sorts, writes, and plots column data from a 1D (potentially disordered) simulation into a H5 file.
 
-Usage: column_data.py
+Usage: column_data.py [-t] [-o OUTPUT] TOP_SURFACE_ELEVATION
 
 Loads ATS simulation data in the current directory and writes a sorted
-file for pressure and temperature named column_data.h5 which can then
+file for pressure and temperature (default name column_data.h5) which can then
 be read by other simulations looking to interpolate a 1D initial
 condition.
 
@@ -24,6 +24,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description='Generate columnar data from an unstructured column run.')
     parser.add_argument('-t', '--temperature', action='store_true',
                         help='include temperature data')
+    parser.add_argument('-o', '--output', default='column_data.h5',
+                        help='output HDF5 file (default: column_data.h5), e.g. '
+                             '../../data/column_data_spinup_smoothedMet.h5')
     parser.add_argument('z0', metavar='TOP_SURFACE_ELEVATION', type=float,
                         help='elevation of the top surface of the column run')
     options = parser.parse_args()
@@ -39,7 +42,7 @@ if __name__ == "__main__":
     zc = vis.centroids[:,2]
     z_depth = options.z0 -  zc
 
-    with h5py.File("column_data_spinup_2019_WERCmet_rainppt_1_5 snowppt_1_7.h5", 'w') as fout:
+    with h5py.File(options.output, 'w') as fout:
         fout.create_dataset('z', data=np.flipud(z_depth))
         fout.create_dataset('pressure', data=np.flipud(pres[0,:]))
         if options.temperature:
